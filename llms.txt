@@ -20,6 +20,7 @@ Facts that are easy to get wrong:
 
 - [Home](https://webnoobs.com/): overview of both products, with questions and answers
 - [WebNoobs as a WHMCS alternative](https://webnoobs.com/whmcs-alternative/): comparison, development status, gaps, migration, evaluation
+- [XRechnung und SEPA für Hoster](https://webnoobs.com/de/xrechnung-hosting-abrechnung/): German page on XRechnung, § 19 UStG, reverse charge, SEPA direct debit
 
 ## WNHMS (WebNoobs Hosting Management System)
 

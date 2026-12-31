@@ -1,7 +1,7 @@
 """Site checks: status notice on every page, no readiness claims, valid JSON-LD, working links."""
 import glob, json, os, re, sys, urllib.request
 
-NOTICE = "Not production-ready"
+NOTICES = ("Not production-ready", "Nicht produktionsreif")  # English and German pages
 # Phrases that would claim readiness. "production-ready" itself is only allowed after "not".
 BANNED = [r"(?<!not )production[- ]ready", r"battle[- ]tested", r"enterprise[- ]ready", r"stable for production"]
 errors = []
@@ -11,7 +11,7 @@ assert pages, "run from the site folder"
 for page in pages:
     html = open(page, encoding="utf-8").read()
     text = re.sub(r"<[^>]+>", " ", html)
-    if NOTICE not in text:
+    if not any(n in text for n in NOTICES):
         errors.append(f"{page}: status notice missing")
     for pattern in BANNED:
         for m in re.finditer(pattern, text, re.I):
@@ -46,7 +46,7 @@ for page in pages:
     url = "https://webnoobs.com/" + page.replace("\\", "/").removesuffix("index.html")
     if f"<loc>{url}</loc>" not in sitemap:
         errors.append(f"sitemap.xml: {url} missing")
-if NOTICE.lower() not in open("llms.txt", encoding="utf-8").read().lower():
+if NOTICES[0].lower() not in open("llms.txt", encoding="utf-8").read().lower():
     errors.append("llms.txt: status missing")
 
 print("\n".join(errors) or f"ok: {len(pages)} pages")
