@@ -1,0 +1,8 @@
+# Everything here is public marketing content. Search crawlers (Googlebot, Bingbot),
+# AI search crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot) and AI training
+# crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot) are all allowed.
+# To opt out of training only, add "User-agent: GPTBot" / "Disallow: /" blocks here.
+User-agent: *
+Allow: /
+
+Sitemap: https://webnoobs.com/sitemap.xml

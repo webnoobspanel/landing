@@ -1,0 +1,8 @@
+{
+  // Static site on Cloudflare Workers assets; the name is the existing Worker.
+  "name": "landing-webnoobs",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "." },
+  // Required by `wrangler preview`, which builds pull requests.
+  "previews": {}
+}
