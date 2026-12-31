@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F1012">
+  <meta name="description" content="Every feature of WNHMS and the WebNoobs Panel, checked against the code and its automated tests on 31 December 2026. Under active development, not production-ready.">
+  <title>WebNoobs feature status: what works, what is tested, what is missing</title>
+  <link rel="canonical" href="https://webnoobs.com/features/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WebNoobs">
+  <meta property="og:title" content="WebNoobs feature status: what works, what is tested, what is missing">
+  <meta property="og:description" content="Every feature of WNHMS and the WebNoobs Panel, checked against the code and its automated tests on 31 December 2026. Under active development, not production-ready.">
+  <meta property="og:url" content="https://webnoobs.com/features/">
+  <meta property="og:image" content="https://webnoobs.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="webnoobs: Hosting billing that doesn't bill you. Free, self-hosted billing and control panel, in development.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": "https://webnoobs.com/features/", "url": "https://webnoobs.com/features/", "name": "WebNoobs feature status: what works, what is tested, what is missing", "description": "Every feature of WNHMS and the WebNoobs Panel, checked against the code and its automated tests on 31 December 2026. Under active development, not production-ready.", "inLanguage": "en", "dateModified": "2026-12-31", "isPartOf": { "@id": "https://webnoobs.com/#site" } },
+      { "@type": "BreadcrumbList", "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "WebNoobs", "item": "https://webnoobs.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Feature status", "item": "https://webnoobs.com/features/" } ] }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="WebNoobs home"><span>&gt;_</span>webnoobs</a>
+      <nav class="links" aria-label="Main navigation">
+        <a href="/#billing">WNHMS</a>
+        <a href="/#panel">Panel</a>
+        <a href="/features/">Status</a>
+        <a href="/whmcs-alternative/">vs. WHMCS</a>
+        <a href="https://github.com/webnoobspanel">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <p class="wrap notice" role="note"><strong>Under active development.</strong> Not production-ready. Use it in development, testing and evaluation environments only, not for live billing or live hosting.</p>
+
+  <main class="wrap page">
+    <p class="crumbs"><a href="/">webnoobs</a> / features</p>
+    <h1>Feature status</h1>
+    <p>What exists in the code today, what its automated tests cover and what is missing. Checked against both repositories on 31 December 2026.</p>
+    <p><strong>Tested</strong> means the feature is in the code and automated tests exercise it; CI runs those tests on every push. It does not mean the feature is fit for production. Nothing here is: there is no release, there has been no independent security review, and no feature has been through real customers or a real year of invoicing.</p>
+
+    <h2 id="wnhms">WNHMS, the Hosting Management System</h2>
+    <p>Billing and provisioning. Source: <a href="https://github.com/webnoobspanel/wnhms">webnoobspanel/wnhms</a>.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Feature</th><th>State</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><th>Clients, products, orders</th><td class="ok">Tested</td><td>Covered by an end-to-end test that walks from registration to a paid invoice</td></tr>
+          <tr><th>Invoices with VAT, gross prices</th><td class="ok">Tested</td><td>One VAT rate. Each invoice stores the rate valid when it was written</td></tr>
+          <tr><th>Small-business rule (§ 19 UStG), reverse charge</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>PDF invoices and cancellation documents</th><td class="ok">Tested</td><td>An invoice is never edited; cancelling writes a new document</td></tr>
+          <tr><th>XRechnung e-invoice (EN 16931, UBL)</th><td class="cav">Tested, with a caveat</td><td>The files were checked by hand with the KoSIT validator (XRechnung 3.0.2). The validator does not run in CI</td></tr>
+          <tr><th>Recurring billing: renewal, reminders, suspension</th><td class="ok">Tested</td><td>Renewal 14 days ahead, reminders after 1 and 5 days, suspension after 7</td></tr>
+          <tr><th>Plan changes, cart, promo codes, client credit</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>Stripe: checkout, webhook, saved payment method</th><td class="cav">Tested, with a caveat</td><td>Tested against simulated Stripe responses, not against the live service</td></tr>
+          <tr><th>SEPA direct debit (pain.008.001.08)</th><td class="cav">Tested, with a caveat</td><td>Tests cover the IBAN check, the allowed characters and the sums. The schema check was done by hand, and the file has not been confirmed with a bank</td></tr>
+          <tr><th>Bank transfers booked from a statement</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>Support tickets with files, staff role</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>Two-factor login (TOTP)</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>JSON API and signed event webhook</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>Cancellation and withdrawal forms, data export</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>CSV import of clients and services</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>Themes; English and German</th><td class="ok">Tested</td><td>A test fails when a German text is missing</td></tr>
+          <tr><th>Hosting agent: web space, PHP, database, mailboxes, backups, cron, disk quota</th><td class="cav">Tested, with a caveat</td><td>Unit tests run in CI. The end-to-end script runs in a container by hand, with a stand-in for Let's Encrypt</td></tr>
+          <tr><th>Domain registration</th><td class="no">Not there</td><td>The module protocol has room for it; no registrar module exists</td></tr>
+          <tr><th>Modules for cPanel, Plesk or VPS platforms</th><td class="no">Not there</td><td>Modules are separate programs over signed HTTP; none of these exist</td></tr>
+          <tr><th>Multiple currencies, VAT by customer country (EU OSS)</th><td class="no">Not there</td><td></td></tr>
+          <tr><th>ZUGFeRD, DATEV export</th><td class="no">Not there</td><td>The PDF is a plain PDF. Bookkeeping export is CSV</td></tr>
+          <tr><th>Importer for a WHMCS database</th><td class="no">Not there</td><td>CSV only</td></tr>
+          <tr><th>Partial refunds in one step, webmail, spam filter</th><td class="no">Not there</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="panel">WebNoobs Panel</h2>
+    <p>Control panel for domains, mail, databases and files on Debian 12 or later. Source: <a href="https://github.com/webnoobspanel/panel">webnoobspanel/panel</a>.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Feature</th><th>State</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><th>Sites: domains, aliases, PHP 8.1 to 8.4, redirects, IP blocks, suspension</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>HTTPS: Let's Encrypt or your own certificate</th><td class="cav">Tested, with a caveat</td><td>CI runs panel and agent together on Debian 13 with a stand-in for Let's Encrypt, because a real certificate needs a public name</td></tr>
+          <tr><th>Mailboxes, quotas, forwards, automatic replies, DKIM</th><td class="ok">Tested</td><td>Postfix and Dovecot have to be wired once by hand; the agent README says how</td></tr>
+          <tr><th>MySQL databases</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>File manager</th><td class="cav">Tested, with a caveat</td><td>Runs as the panel user, not as the site's own user. The README lists this under known limits</td></tr>
+          <tr><th>SFTP logins, protected folders</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>Backups: nightly and on request, restore</th><td class="ok">Tested</td><td>Backups stay on the same server</td></tr>
+          <tr><th>Scheduled tasks (cron)</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>One-click WordPress</th><td class="ok">Tested</td><td>Installation only; updates happen inside WordPress</td></tr>
+          <tr><th>Logs and daily statistics</th><td class="ok">Tested</td><td>Visitors, requests and bytes per day; nothing more</td></tr>
+          <tr><th>Plans and limits per customer</th><td class="cav">Tested, with a caveat</td><td>The web space limit is not a disk quota: PHP and SFTP can still write</td></tr>
+          <tr><th>Accounts: 2FA with recovery codes, sessions, lockout, API tokens</th><td class="ok">Tested</td><td>No QR code for 2FA; the key is shown as text</td></tr>
+          <tr><th>JSON API with idempotent creates, audit log</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>Server page: services, updates, failed changes</th><td class="ok">Tested</td><td></td></tr>
+          <tr><th>DNS hosting</th><td class="no">Not there</td><td>Customers keep DNS at their registrar</td></tr>
+          <tr><th>FTP, SSH shell, Git deploy, Docker</th><td class="no">Not there</td><td>SFTP only</td></tr>
+          <tr><th>Firewall, fail2ban, webmail, spam filter</th><td class="no">Not there</td><td>Install on the host yourself</td></tr>
+          <tr><th>More than one database connection at a time</th><td class="no">Not there</td><td>A single SQLite connection: fine for a panel, not for hundreds of concurrent users</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How the two fit together</h2>
+    <p>They are separate programs. WNHMS has its own agent that creates web space when an invoice is paid. The panel has a JSON API meant for billing systems. A ready-made WNHMS module that drives the panel does not exist yet.</p>
+
+    <h2>How to check this yourself</h2>
+<pre>git clone https://github.com/webnoobspanel/wnhms &amp;&amp; cd wnhms &amp;&amp; cargo test --workspace
+git clone https://github.com/webnoobspanel/panel &amp;&amp; cd panel &amp;&amp; cargo test</pre>
+    <p>Found something that does not work as this page says? Open an issue: <a href="https://github.com/webnoobspanel/wnhms/issues">WNHMS</a>, <a href="https://github.com/webnoobspanel/panel/issues">panel</a>.</p>
+    <ul>
+      <li><a href="/whmcs-alternative/">WebNoobs compared with WHMCS</a></li>
+      <li><a href="/de/xrechnung-hosting-abrechnung/" hreflang="de" lang="de">Auf Deutsch: XRechnung und SEPA für Hoster</a></li>
+      <li><a href="/#faq">Questions and answers</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="/">webnoobs</a>
+      <span class="disclaimer">Not affiliated with WebPros. Obviously.</span>
+      <div class="footer-links">
+        <a href="/#billing">WNHMS</a>
+        <a href="/#panel">Panel</a>
+        <a href="/features/">Status</a>
+        <a href="/whmcs-alternative/">vs. WHMCS</a>
+        <a href="https://github.com/webnoobspanel">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
