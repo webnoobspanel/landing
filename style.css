@@ -143,3 +143,16 @@ footer { background: var(--bg); color: #7d7e88; font-size: 14px; }
 .page thead th { border-top: 0; color: #fff; }
 .page tbody th { font-weight: 650; color: #fff; width: 24%; }
 .manifesto a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* development status, shown on every page */
+.notice { margin: 0 auto; padding: 12px 16px; border: 1px solid var(--lime); border-radius: 10px; font-family: var(--mono); font-size: 13.5px; line-height: 1.5; color: #f2f2ee; }
+.notice strong { color: var(--lime); font-weight: 600; }
+
+/* questions */
+.faq { padding: 96px 0; }
+.faq > h2 { margin: 0 0 40px; font-size: clamp(32px, 4.4vw, 52px); line-height: 1; letter-spacing: -.04em; font-weight: 800; }
+.faq .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 72px; }
+.faq h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.02em; font-weight: 700; }
+.faq p { margin: 0; font-size: 16px; line-height: 1.55; color: #a0a1a8; }
+.faq a { color: #f2f2ee; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) { .faq { padding: 72px 0; } .faq .grid { grid-template-columns: 1fr; } }

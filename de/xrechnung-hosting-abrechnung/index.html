@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F1012">
+  <meta name="description" content="WNHMS schreibt Hosting-Rechnungen als XRechnung, kennt § 19 UStG, Reverse Charge und SEPA-Lastschrift. Kostenlos, selbst gehostet, in Entwicklung und noch nicht produktionsreif.">
+  <title>XRechnung und SEPA für Hoster: WNHMS, kostenlos und selbst gehostet</title>
+  <link rel="canonical" href="https://webnoobs.com/de/xrechnung-hosting-abrechnung/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WebNoobs">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="XRechnung und SEPA für Hoster: WNHMS, kostenlos und selbst gehostet">
+  <meta property="og:description" content="WNHMS schreibt Hosting-Rechnungen als XRechnung, kennt § 19 UStG, Reverse Charge und SEPA-Lastschrift. Kostenlos, selbst gehostet, in Entwicklung und noch nicht produktionsreif.">
+  <meta property="og:url" content="https://webnoobs.com/de/xrechnung-hosting-abrechnung/">
+  <meta property="og:image" content="https://webnoobs.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="webnoobs: Hosting billing that doesn't bill you. Free, self-hosted billing and control panel, in development.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": "https://webnoobs.com/de/xrechnung-hosting-abrechnung/", "url": "https://webnoobs.com/de/xrechnung-hosting-abrechnung/", "name": "XRechnung und SEPA für Hoster: WNHMS, kostenlos und selbst gehostet", "description": "WNHMS schreibt Hosting-Rechnungen als XRechnung, kennt § 19 UStG, Reverse Charge und SEPA-Lastschrift. Kostenlos, selbst gehostet, in Entwicklung und noch nicht produktionsreif.", "inLanguage": "de", "dateModified": "2026-12-31", "isPartOf": { "@id": "https://webnoobs.com/#site" }, "about": { "@id": "https://webnoobs.com/#billing" } },
+      { "@type": "BreadcrumbList", "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "WebNoobs", "item": "https://webnoobs.com/" },
+        { "@type": "ListItem", "position": 2, "name": "XRechnung und SEPA für Hoster", "item": "https://webnoobs.com/de/xrechnung-hosting-abrechnung/" } ] }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="WebNoobs Startseite"><span>&gt;_</span>webnoobs</a>
+      <nav class="links" aria-label="Hauptnavigation">
+        <a href="/#billing">WNHMS</a>
+        <a href="/#panel">Panel</a>
+        <a href="/whmcs-alternative/">vs. WHMCS</a>
+        <a href="https://github.com/webnoobspanel">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <p class="wrap notice" role="note"><strong>In aktiver Entwicklung.</strong> Nicht produktionsreif. Nur für Entwicklungs-, Test- und Evaluierungsumgebungen, nicht für echte Abrechnung oder echtes Hosting.</p>
+
+  <main class="wrap page">
+    <p class="crumbs"><a href="/">webnoobs</a> / de / xrechnung-hosting-abrechnung</p>
+    <h1>Hosting-Abrechnung mit XRechnung und SEPA</h1>
+    <p>WNHMS, das WebNoobs Hosting Management System, ist eine kostenlose, selbst gehostete Abrechnungs- und Automatisierungssoftware für Hoster. Die deutschen und europäischen Anforderungen an Rechnungen sind eingebaut und kein Zusatzmodul: XRechnung, Kleinunternehmerregelung, Reverse Charge, SEPA-Lastschrift, Kündigungsbutton. WNHMS ist in Entwicklung und noch nicht für den Produktivbetrieb gedacht. Diese Seite beschreibt, was es heute gibt und was fehlt. Stand: 31. Dezember 2026.</p>
+
+    <h2>XRechnung</h2>
+    <p>Jede Rechnung und jede Stornorechnung gibt es zusätzlich zum PDF als XRechnung-Datei (EN 16931, UBL). Kunden laden sie auf der Rechnungsseite herunter. Bei Kunden mit Firmennamen hängt sie neben dem PDF an der Rechnungsmail.</p>
+    <ul>
+      <li>Die Dateien bestehen den offiziellen KoSIT-Validator (XRechnung 3.0.2) für Regelbesteuerung, Kleinunternehmer, Reverse Charge und Stornos.</li>
+      <li>Öffentliche Auftraggeber tragen ihre Leitweg-ID im Profil ein.</li>
+      <li>Nötig sind Telefonnummer und Land der eigenen Firma in den Einstellungen sowie Adressen, deren letzte Zeile Postleitzahl und Ort enthält. Fehlt etwas, zeigt die Rechnungsseite dem Admin, was.</li>
+      <li>ZUGFeRD gibt es nicht: Das PDF ist ein normales PDF, die E-Rechnung ist die separate XRechnung-Datei.</li>
+    </ul>
+
+    <h2>Umsatzsteuer</h2>
+    <ul>
+      <li><strong>Regelbesteuerung:</strong> Preise sind Bruttopreise. Jede Rechnung speichert den Steuersatz und den Steuerbetrag, die bei ihrer Erstellung galten.</li>
+      <li><strong>Kleinunternehmer (§ 19 UStG):</strong> ein Schalter in den Einstellungen. Neue Rechnungen weisen dann keine Umsatzsteuer aus und tragen den Hinweis auf § 19. Ältere Rechnungen bleiben, wie sie sind.</li>
+      <li><strong>Reverse Charge:</strong> Geschäftskunden aus der EU tragen ihre USt-IdNr. ein, du prüfst sie und schaltest das Verfahren für diesen Kunden frei. Seine Rechnungen sind dann netto, ohne Umsatzsteuer, mit dem vorgeschriebenen Hinweis.</li>
+      <li><strong>Nicht vorhanden:</strong> Umsatzsteuer nach dem Land des Verbrauchers (EU-OSS) und mehrere Währungen.</li>
+    </ul>
+
+    <h2>Rechnungen werden nie geändert</h2>
+    <p>Eine Rechnung wird weder bearbeitet noch gelöscht. Wer eine Rechnung storniert, erzeugt eine Stornorechnung mit eigener Nummer und negativen Beträgen. Ist eine Rechnung bezahlt oder storniert, behält sie die Angaben von Verkäufer und Käufer aus diesem Moment. Jede Rechnungsposition speichert eine Kopie der Produktbeschreibung und den Leistungszeitraum, auch wenn das Produkt später geändert wird.</p>
+
+    <h2>SEPA-Lastschrift und Überweisung</h2>
+    <ul>
+      <li>Kunden erteilen das Lastschriftmandat im Profil; die IBAN wird geprüft. Rechnungen kündigen den Einzug an.</li>
+      <li>WNHMS erzeugt die Sammeldatei für das Onlinebanking deiner Bank (pain.008.001.08). Sie validiert gegen das ISO-20022-Schema.</li>
+      <li>Rechnungen in einer Datei warten ohne Mahnung, bis du den Geldeingang bestätigst. Eine Rücklastschrift gibt die Rechnung wieder für die anderen Zahlungsarten frei.</li>
+      <li>Überweisungen buchst du aus dem Kontoauszug: Zeilen einfügen, und jede offene Rechnung, deren Nummer und exakter Betrag in einer Zeile stehen, wird als bezahlt markiert.</li>
+      <li>Kartenzahlung läuft über Stripe.</li>
+    </ul>
+
+    <h2>Kündigung, Widerruf, Datenschutz</h2>
+    <ul>
+      <li>Kündigungsformular ohne Login unter <code>/cancel</code>, auf jeder Seite verlinkt (§ 312k BGB). Der Eingang wird am Bildschirm und per Mail mit Datum und Uhrzeit bestätigt.</li>
+      <li>Dasselbe für den Widerruf unter <code>/withdraw</code>.</li>
+      <li>Kunden laden alles, was über sie gespeichert ist, als JSON-Datei herunter und können ihr Konto selbst schließen, sobald nichts mehr läuft oder offen ist. Rechnungen und Lastschriftmandate bleiben erhalten, wie es das Gesetz verlangt.</li>
+      <li>Impressum, Datenschutzerklärung und AGB werden in den Einstellungen verlinkt; sind sie gesetzt, braucht eine Bestellung die Zustimmung des Kunden.</li>
+    </ul>
+
+    <h2>Deutsch, mit Sie oder du</h2>
+    <p>Die deutsche Übersetzung ist vollständig; ein Test schlägt fehl, wenn ihr ein Text fehlt. Es gibt sie förmlich und als Variante mit „du“, für Oberfläche, Mails und Rechnungstexte. Mails und Rechnungen verwenden die Sprache, die der Kunde zuletzt gewählt hat.</p>
+
+    <h2>Buchhaltung</h2>
+    <p>Die Auswertung zeigt berechnete und eingegangene Beträge pro Monat und exportiert die Belege jedes Monats als CSV. Einen DATEV-Export gibt es nicht.</p>
+
+    <h2 id="status">Warum noch nicht für den Produktivbetrieb</h2>
+    <ul>
+      <li>Es gibt kein Release. Du baust den Stand, der an dem Tag im Hauptzweig liegt.</li>
+      <li>Funktionen, API, Modulprotokoll und Datenbankaufbau können sich noch ändern.</li>
+      <li>Es gab keine unabhängige Sicherheitsprüfung.</li>
+      <li>Es hat noch kein echtes Abrechnungsjahr und keine echte Last hinter sich.</li>
+    </ul>
+    <p>Nutze WNHMS nicht für echte Rechnungen, echte Kundendaten oder echtes Hosting. Diese Seite ist keine Steuer- oder Rechtsberatung: Ob eine Rechnung deinen Pflichten genügt, klärst du mit deiner Steuerberatung.</p>
+
+    <h2>Was sonst noch fehlt</h2>
+    <p>Domainregistrierung, fertige Module für cPanel, Plesk oder VPS-Plattformen, ein Importer für WHMCS-Datenbanken, Teilerstattungen in einem Schritt. Die vollständige Liste steht im <a href="https://github.com/webnoobspanel/wnhms#not-there-yet">README</a>; der Vergleich mit WHMCS steht <a href="/whmcs-alternative/">hier (englisch)</a>.</p>
+
+    <h2>In einer Testumgebung ausprobieren</h2>
+<pre>git clone https://github.com/webnoobspanel/wnhms &amp;&amp; cd wnhms
+docker build -t webnoobs .
+docker run -p 8080:8080 -v webnoobs-data:/data \
+  -e BASE_URL=http://localhost:8080 -e TZ=Europe/Berlin \
+  -e DEFAULT_LANG=de webnoobs</pre>
+    <p>Danach registrieren, das Konto zum Admin machen und unter <code>/admin/settings</code> Firma, Steuersatz, Bankverbindung und Mailversand eintragen. Die Dokumentation ist englisch.</p>
+    <ul>
+      <li><a href="https://github.com/webnoobspanel/wnhms#readme">README von WNHMS</a>: wie die Abrechnung arbeitet</li>
+      <li><a href="https://github.com/webnoobspanel/wnhms/blob/main/docs/deploy.md">Hinweise zur Installation</a></li>
+      <li><a href="https://github.com/webnoobspanel/panel#readme">WebNoobs Panel</a>: das separate Control Panel</li>
+      <li><a href="/#faq">Fragen und Antworten (englisch)</a></li>
+    </ul>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/webnoobspanel/wnhms">Quellcode ansehen</a>
+      <a class="button secondary" href="https://github.com/webnoobspanel/wnhms/issues">Melden, was fehlt</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="/">webnoobs</a>
+      <span class="disclaimer">Nicht mit WebPros verbunden. Natürlich nicht.</span>
+      <div class="footer-links">
+        <a href="/#billing">WNHMS</a>
+        <a href="/#panel">Panel</a>
+        <a href="/whmcs-alternative/">vs. WHMCS</a>
+        <a href="https://github.com/webnoobspanel">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

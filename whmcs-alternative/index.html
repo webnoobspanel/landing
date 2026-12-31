@@ -4,23 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0F1012">
-  <meta name="description" content="An honest comparison of WebNoobs and WHMCS for hosting providers: licensing, features, migration, current limits and how to install it.">
+  <meta name="description" content="WNHMS compared with WHMCS for hosting providers: licensing, features, gaps, migration and how to evaluate it. Under active development, not production-ready.">
   <title>WebNoobs as a WHMCS alternative: what works, what is missing</title>
   <link rel="canonical" href="https://webnoobs.com/whmcs-alternative/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WebNoobs">
   <meta property="og:title" content="WebNoobs as a WHMCS alternative: what works, what is missing">
-  <meta property="og:description" content="An honest comparison of WebNoobs and WHMCS for hosting providers: licensing, features, migration, current limits and how to install it.">
+  <meta property="og:description" content="WNHMS compared with WHMCS for hosting providers: licensing, features, gaps, migration and how to evaluate it. Under active development, not production-ready.">
   <meta property="og:url" content="https://webnoobs.com/whmcs-alternative/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://webnoobs.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="webnoobs: Hosting billing that doesn't bill you. Free, self-hosted billing and control panel, in development.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebPage", "@id": "https://webnoobs.com/whmcs-alternative/", "url": "https://webnoobs.com/whmcs-alternative/", "name": "WebNoobs as a WHMCS alternative: what works, what is missing", "description": "An honest comparison of WebNoobs and WHMCS for hosting providers: licensing, features, migration, current limits and how to install it.", "inLanguage": "en", "dateModified": "2026-12-31", "isPartOf": { "@id": "https://webnoobs.com/#site" }, "about": { "@id": "https://webnoobs.com/#billing" } },
+      { "@type": "WebPage", "@id": "https://webnoobs.com/whmcs-alternative/", "url": "https://webnoobs.com/whmcs-alternative/", "name": "WebNoobs as a WHMCS alternative: what works, what is missing", "description": "WNHMS compared with WHMCS for hosting providers: licensing, features, gaps, migration and how to evaluate it. Under active development, not production-ready.", "inLanguage": "en", "dateModified": "2026-12-31", "isPartOf": { "@id": "https://webnoobs.com/#site" }, "about": { "@id": "https://webnoobs.com/#billing" } },
       { "@type": "BreadcrumbList", "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "WebNoobs", "item": "https://webnoobs.com/" },
         { "@type": "ListItem", "position": 2, "name": "WHMCS alternative", "item": "https://webnoobs.com/whmcs-alternative/" } ] }
@@ -33,51 +37,62 @@
     <div class="wrap nav">
       <a class="brand" href="/" aria-label="WebNoobs home"><span>&gt;_</span>webnoobs</a>
       <nav class="links" aria-label="Main navigation">
-        <a href="/#billing">Billing</a>
+        <a href="/#billing">WNHMS</a>
         <a href="/#panel">Panel</a>
         <a href="/whmcs-alternative/">vs. WHMCS</a>
         <a href="https://github.com/webnoobspanel">GitHub</a>
       </nav>
     </div>
   </header>
+  <p class="wrap notice" role="note"><strong>Under active development.</strong> Not production-ready. Use it in development, testing and evaluation environments only, not for live billing or live hosting.</p>
 
   <main class="wrap page">
     <p class="crumbs"><a href="/">webnoobs</a> / whmcs-alternative</p>
     <h1>WebNoobs as a WHMCS alternative</h1>
-    <p>WebNoobs is free, self-hosted billing and automation software for hosting providers, with its source on GitHub. It covers clients, orders, invoices with VAT, recurring billing, payments, support tickets and provisioning, the same job WHMCS does. It is young and does less than WHMCS. This page says where it fits and where it does not. Last checked: 31 December 2026.</p>
+    <p>WNHMS, the WebNoobs Hosting Management System, is free, self-hosted billing and automation software for hosting providers, with its source on GitHub. It covers clients, orders, invoices with VAT, recurring billing, payments, support tickets and provisioning, the same job WHMCS does. It does less than WHMCS, and it is not ready for production. This page says what exists, what is missing and how to evaluate it. Last checked: 31 December 2026.</p>
 
     <h2>What WHMCS does</h2>
     <p>WHMCS calls itself a web hosting automation platform. It bills hosting customers, provisions their services and handles support, and it has a long list of integrations built over many years. It is a commercial product that is part of the WebPros family.</p>
 
+    <h2>How WHMCS licensing works</h2>
+    <p>WHMCS is paid per month, and the plans are tiered by the number of active clients. An active client is any client with at least one active product, service, addon or domain. On 31 December 2026 the plans for your own server were listed at up to 250, 500 and 1,000 active clients. When you pass a plan's limit you are moved up a tier unless you opt out, so the bill grows with your customer base. WHMCS has announced a price adjustment for new orders and renewals from 1 January 2027. We don't copy the prices here because they change frequently; they are on <a href="https://www.whmcs.com/pricing/" rel="nofollow">WHMCS's pricing page</a>.</p>
+
     <h2>Why people look for an alternative</h2>
-    <p>WHMCS is paid per month, and the plans are tiered by the number of active clients, so the bill grows with your customer base. When you pass a plan's limit you are moved up a tier unless you opt out. Prices have changed over time; the current ones are on <a href="https://www.whmcs.com/pricing/" rel="nofollow">WHMCS's pricing page</a>. For a small provider that is a fixed cost on software whose main job is sending your own invoices.</p>
+    <p>For a small provider the license is a fixed monthly cost, tied to customer count, on software whose main job is sending your own invoices. Some also want to read and change the code that calculates those invoices, or to keep the whole system on a server they control.</p>
 
     <h2>How WebNoobs approaches it</h2>
     <ul>
       <li><strong>No license fee.</strong> No per-client pricing and no license key. You pay for the server it runs on.</li>
       <li><strong>Self-hosted only.</strong> One Rust binary and one SQLite file on your own machine. There is no hosted version.</li>
-      <li><strong>Source in public.</strong> The code, the tests and the list of what is missing are on <a href="https://github.com/webnoobspanel">GitHub</a>. You can read how an invoice is calculated before you trust it with one.</li>
-      <li><strong>Built for EU invoicing first.</strong> VAT, reverse charge, the German small-business rule, XRechnung e-invoices, SEPA direct debit and the cancellation and withdrawal forms EU law asks for.</li>
+      <li><strong>Source in public.</strong> The code, the tests and the list of what is missing are on <a href="https://github.com/webnoobspanel">GitHub</a>. You can read how an invoice is calculated.</li>
+      <li><strong>EU invoicing first.</strong> VAT, reverse charge, the German small-business rule, XRechnung e-invoices, SEPA direct debit and the cancellation and withdrawal forms EU law asks for.</li>
     </ul>
 
+    <h2>How billing works</h2>
+    <p>An order creates a pending service and an invoice due in 7 days. Paying the invoice activates the service through the product's provisioning module. The renewal invoice is written 14 days before the service is due. Reminders go out 1 and 5 days after the due date, the service is suspended after 7 days and comes back on payment. An invoice is never edited or deleted: cancelling one writes a cancellation document with its own number.</p>
+
+    <h2>How provisioning works</h2>
+    <p>WNHMS ships an agent for web space on your own Linux servers. On payment it creates a system user, an nginx site, a PHP pool, a MySQL or MariaDB database, a Let's Encrypt certificate and mailboxes, and it locks them again on suspension. Anything else is a module: a separate program in any language that WNHMS calls over signed HTTP. The separate <a href="/#panel">WebNoobs Panel</a> gives customers a control panel for domains, mail, databases and files and has a JSON API meant for billing systems.</p>
+
     <h2>Feature comparison</h2>
-    <p>The WebNoobs column comes from the <a href="https://github.com/webnoobspanel/wnhms#readme">billing README</a>. The WHMCS column only states what WHMCS says about itself; check its site for details.</p>
+    <p>The WNHMS column comes from the <a href="https://github.com/webnoobspanel/wnhms#readme">WNHMS README</a> and lists what exists in the code, which is not the same as being fit for production. The WHMCS column only states what is widely documented; check its site for details.</p>
     <div class="table">
       <table>
-        <thead><tr><th></th><th>WebNoobs</th><th>WHMCS</th></tr></thead>
+        <thead><tr><th></th><th>WNHMS</th><th>WHMCS</th></tr></thead>
         <tbody>
+          <tr><th>Production use</th><td>No. Under development, no release</td><td>Yes, long established</td></tr>
           <tr><th>Cost</th><td>No license fee</td><td>Monthly, tiered by active clients</td></tr>
           <tr><th>Hosting</th><td>Self-hosted only</td><td>Self-hosted or WHMCS Cloud</td></tr>
           <tr><th>Source</th><td>Public on GitHub</td><td>Commercial product</td></tr>
           <tr><th>Runs on</th><td>One binary, SQLite, or a Docker container</td><td>See WHMCS requirements</td></tr>
-          <tr><th>Recurring billing</th><td>Yes: renewals, reminders, suspension, optional termination</td><td>Yes</td></tr>
+          <tr><th>Recurring billing</th><td>Renewals, reminders, suspension, optional termination</td><td>Yes</td></tr>
           <tr><th>Payments</th><td>Stripe, SEPA direct debit, bank transfer. Other gateways need a plugin</td><td>Many gateways</td></tr>
           <tr><th>Tax and invoices</th><td>One VAT rate, reverse charge, PDF and XRechnung. No VAT by customer country (EU OSS), no ZUGFeRD</td><td>See WHMCS documentation</td></tr>
           <tr><th>Currencies</th><td>One</td><td>See WHMCS documentation</td></tr>
-          <tr><th>Provisioning</th><td>Own agent for web space (nginx, PHP, MySQL/MariaDB, Let's Encrypt, mailboxes). Anything else is a module you write, in any language, over signed HTTP</td><td>Many ready-made modules</td></tr>
+          <tr><th>Provisioning</th><td>Own agent for web space. Anything else is a module you write</td><td>Many ready-made modules</td></tr>
           <tr><th>cPanel, Plesk, VPS platforms</th><td>No ready-made modules</td><td>See WHMCS integrations</td></tr>
           <tr><th>Domain registration</th><td>Not yet</td><td>Yes</td></tr>
-          <tr><th>Support tickets</th><td>Yes, with attachments, reply templates and a support staff role</td><td>Yes</td></tr>
+          <tr><th>Support tickets</th><td>With attachments, reply templates and a support staff role</td><td>Yes</td></tr>
           <tr><th>API</th><td>JSON API and one signed event webhook</td><td>Yes</td></tr>
           <tr><th>Languages</th><td>English and German</td><td>See WHMCS documentation</td></tr>
           <tr><th>Ecosystem</th><td>New project, no marketplace</td><td>Large, long established</td></tr>
@@ -85,39 +100,61 @@
       </table>
     </div>
 
-    <h2>Where it fits today</h2>
-    <p>WebNoobs fits a small provider, most easily one in the EU, who sells web hosting on their own Linux servers or sells services they set up by hand, and who is comfortable running a binary behind a reverse proxy.</p>
-    <p>It does not fit yet if you resell domains, bill in several currencies, sell to consumers across EU borders under OSS, or depend on existing WHMCS modules for cPanel, Plesk or a VPS platform.</p>
+    <h2 id="status">Why it is not production-ready</h2>
+    <ul>
+      <li>There is no tagged release. You build whatever is on the main branch that day.</li>
+      <li>Features, the API, the module protocol and the database layout may still change.</li>
+      <li>It has had no independent security review.</li>
+      <li>It has not been run under real load or through a real year of invoicing.</li>
+    </ul>
+    <p>Do not use it for live billing, real customer data or live hosting. Production readiness will be announced with a release, and not before.</p>
 
-    <h2>Moving from WHMCS</h2>
-    <p>There is no importer that reads a WHMCS database. Clients and running services move in from two CSV files:</p>
+    <h2>Who should look at it now</h2>
+    <p>Developers who want to read or work on a small Rust billing system. Hosting providers, most of all in Germany and the EU, who want to test it against their own products and tax setup and say what is missing. Anyone who wants to follow a WHMCS alternative while it is being built.</p>
+
+    <h2>Who should not use it yet</h2>
+    <p>Anyone who needs billing software for a running business today. Anyone who resells domains, bills in several currencies, sells to consumers across EU borders under OSS, or depends on WHMCS modules for cPanel, Plesk or a VPS platform.</p>
+
+    <h2 id="others">Other free alternatives</h2>
+    <p>If you need free hosting billing software that has releases today, look at these two. The facts are from their GitHub repositories on 31 December 2026.</p>
+    <ul>
+      <li><a href="https://fossbilling.org" rel="nofollow">FOSSBilling</a>: PHP, Apache-2.0 license, tagged releases in the 0.x series.</li>
+      <li><a href="https://paymenter.org" rel="nofollow">Paymenter</a>: PHP, MIT license, tagged releases in the 1.x series.</li>
+    </ul>
+    <p>Both have far more users and contributors than WebNoobs. What WNHMS does differently: a single binary with SQLite instead of a PHP stack, and German and EU invoicing (XRechnung, SEPA direct debit, § 19 UStG, reverse charge) built in. We have not tested the other two feature by feature, so there is no comparison table.</p>
+
+    <h2>What a migration from WHMCS would involve</h2>
+    <p>Do not migrate a live WHMCS installation. To see what a move would look like, try it with a copy of your data in a test environment. There is no importer that reads a WHMCS database. Clients and running services come in from two CSV files:</p>
 <pre>webnoobs import clients clients.csv
 webnoobs import services services.csv</pre>
     <ul>
       <li>Imported clients have no password and set one through "Forgot your password?".</li>
       <li>Imported services are active and renew from their next due date. Nothing is invoiced for the past.</li>
-      <li>Old invoices, tickets and payment tokens are not imported. Keep the old system readable for your records.</li>
+      <li>Old invoices, tickets and payment tokens are not imported.</li>
       <li>No provisioning module is called on import, so accounts on your servers stay as they are.</li>
     </ul>
-    <p>The columns are in <a href="https://github.com/webnoobspanel/wnhms/blob/main/docs/deploy.md">docs/deploy.md</a>. Try the files on a copy of the database first.</p>
+    <p>The columns are in <a href="https://github.com/webnoobspanel/wnhms/blob/main/docs/deploy.md">docs/deploy.md</a>.</p>
 
-    <h2>Maturity and limits</h2>
-    <p>WebNoobs is in active development. There are no tagged releases and no prebuilt binaries yet: you build from source or build the container. It uses a single SQLite database. Test it with your own products and tax setup before you move paying customers. The README's <a href="https://github.com/webnoobspanel/wnhms#not-there-yet">Not there yet</a> section is the current list of gaps.</p>
-
-    <h2>Try it</h2>
+    <h2>Evaluate it in a test environment</h2>
 <pre>git clone https://github.com/webnoobspanel/wnhms &amp;&amp; cd wnhms
 docker build -t webnoobs .
 docker run -p 8080:8080 -v webnoobs-data:/data \
   -e BASE_URL=http://localhost:8080 -e TZ=Europe/Berlin webnoobs</pre>
-    <p>Then register, make that account an admin, and fill in company, VAT and mail settings under <code>/admin/settings</code>. Without Docker, <code>cargo run</code> does the same.</p>
+    <p>Then register, make that account an admin, and fill in company, VAT and mail settings under <code>/admin/settings</code>. Without Docker, <code>cargo run</code> does the same. The Stripe gateway can be tried without a Stripe account against Stripe's mock server; the plugin documentation says how.</p>
     <ul>
-      <li><a href="https://github.com/webnoobspanel/wnhms#readme">README</a>: how billing works and everything it does</li>
-      <li><a href="https://github.com/webnoobspanel/wnhms/blob/main/docs/deploy.md">Deployment</a>: systemd, nginx, backups, import</li>
+      <li><a href="https://github.com/webnoobspanel/wnhms#readme">WNHMS README</a>: how billing works and everything it does</li>
+      <li><a href="https://github.com/webnoobspanel/wnhms/blob/main/docs/deploy.md">Deployment notes</a>: systemd, nginx, backups, import</li>
       <li><a href="https://github.com/webnoobspanel/wnhms/blob/main/docs/plugins.md">Plugins</a>: gateways, provisioning modules, webhook</li>
       <li><a href="https://github.com/webnoobspanel/wnhms/blob/main/docs/api.md">API</a></li>
-      <li><a href="https://github.com/webnoobspanel/panel#readme">WebNoobs Panel</a>: the separate control panel for domains, mail, databases and files</li>
+      <li><a href="https://github.com/webnoobspanel/wnhms/blob/main/agent/README.md">Hosting agent</a></li>
+      <li><a href="https://github.com/webnoobspanel/panel#readme">WebNoobs Panel</a>: the separate control panel</li>
+      <li><a href="/de/xrechnung-hosting-abrechnung/" hreflang="de" lang="de">Auf Deutsch: XRechnung und SEPA für Hoster</a></li>
+      <li><a href="/#faq">Questions and answers</a></li>
     </ul>
-    <div class="actions"><a class="button primary" href="https://github.com/webnoobspanel/wnhms">Get the source</a></div>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/webnoobspanel/wnhms">Explore the source</a>
+      <a class="button secondary" href="https://github.com/webnoobspanel/wnhms/issues">Report what is missing</a>
+    </div>
   </main>
 
   <footer>
@@ -125,7 +162,7 @@ docker run -p 8080:8080 -v webnoobs-data:/data \
       <a class="footer-brand" href="/">webnoobs</a>
       <span class="disclaimer">Not affiliated with WebPros. Obviously.</span>
       <div class="footer-links">
-        <a href="/#billing">Billing</a>
+        <a href="/#billing">WNHMS</a>
         <a href="/#panel">Panel</a>
         <a href="/whmcs-alternative/">vs. WHMCS</a>
         <a href="https://github.com/webnoobspanel">GitHub</a>
