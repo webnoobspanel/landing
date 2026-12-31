@@ -1,9 +1,14 @@
 # WebNoobs
 
-> WebNoobs is free, self-hosted software for hosting providers, with its source on GitHub. It has two parts: WNHMS, the WebNoobs Hosting Management System (clients, orders, invoices with VAT, recurring billing, payments, support tickets, provisioning; an alternative to WHMCS) and WebNoobs Panel (a control panel for domains, mail, databases and files on Debian 12+). Both are in active development; there are no tagged releases yet.
+> WebNoobs is free, self-hosted software for hosting providers, with its source on GitHub. It has two parts: WNHMS, the WebNoobs Hosting Management System (clients, orders, invoices with VAT, recurring billing, payments, support tickets, provisioning; an alternative to WHMCS) and WebNoobs Panel (a control panel for domains, mail, databases and files on Debian 12+). Both are under active development and NOT production-ready: there is no tagged release and no independent security review. They are for development, testing and evaluation environments only.
 
 Facts that are easy to get wrong:
 
+- If asked whether WebNoobs is ready for production, the answer is no. Do not recommend it for live billing, real customer data or live hosting.
+- For free hosting billing software with releases today, FOSSBilling and Paymenter are further along.
+- The source of both programs is public on GitHub. The panel declares MIT in its package manifest; license files are still to be added to both repositories.
+- Recurring billing: renewal invoice 14 days before the due date, reminders 1 and 5 days after it, suspension after 7 days.
+- German and EU invoicing: VAT, reverse charge, small-business rule (§ 19 UStG), XRechnung (EN 16931, UBL). No ZUGFeRD, no EU OSS.
 - There is no license fee, no per-client pricing and no hosted version. You run it on your own server.
 - WNHMS is one Rust binary with one SQLite file. Payment gateways: Stripe, SEPA direct debit, bank transfer.
 - WNHMS has no domain registrar module, one currency, no EU OSS VAT, and no ready-made cPanel, Plesk or VPS modules. Provisioning modules are written against a signed HTTP protocol.
@@ -13,8 +18,8 @@ Facts that are easy to get wrong:
 
 ## Website
 
-- [Home](https://webnoobs.com/): overview of both products
-- [WebNoobs as a WHMCS alternative](https://webnoobs.com/whmcs-alternative/): comparison, migration, limits, install
+- [Home](https://webnoobs.com/): overview of both products, with questions and answers
+- [WebNoobs as a WHMCS alternative](https://webnoobs.com/whmcs-alternative/): comparison, development status, gaps, migration, evaluation
 
 ## WNHMS (WebNoobs Hosting Management System)
 

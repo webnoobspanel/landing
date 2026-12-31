@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0F1012">
-  <meta name="description" content="WebNoobs is open-source software for people who run hosting: WNHMS, a hosting management system for billing and provisioning, and a server control panel. Self-hosted, no license fee.">
+  <meta name="description" content="WebNoobs is open-source software for people who run hosting: WNHMS, a hosting management system for billing and provisioning, and a server control panel. Self-hosted, no license fee. Under active development, not production-ready.">
   <title>WebNoobs: free, self-hosted hosting billing and control panel</title>
   <link rel="canonical" href="https://webnoobs.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WebNoobs">
   <meta property="og:title" content="WebNoobs: free, self-hosted hosting billing and control panel">
-  <meta property="og:description" content="WebNoobs is open-source software for people who run hosting: WNHMS, a hosting management system for billing and provisioning, and a server control panel. Self-hosted, no license fee.">
+  <meta property="og:description" content="WebNoobs is open-source software for people who run hosting: WNHMS, a hosting management system for billing and provisioning, and a server control panel. Self-hosted, no license fee. Under active development, not production-ready.">
   <meta property="og:url" content="https://webnoobs.com/">
   <meta name="twitter:card" content="summary">
   <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,6 +54,7 @@
       </nav>
     </div>
   </header>
+  <p class="wrap notice" role="note"><strong>Under active development.</strong> Not production-ready. Use it in development, testing and evaluation environments only, not for live billing or live hosting.</p>
 
   <main>
     <section class="wrap hero">
@@ -64,7 +65,7 @@
           <a class="button primary" href="#billing">WNHMS</a>
           <a class="button secondary" href="#panel">Control panel</a>
         </div>
-        <p class="status">Both run today. Each README lists what is still missing.</p>
+        <p class="status">Not production-ready yet. Build it, test it, tell us what breaks.</p>
       </div>
 
       <div class="receipt-wrap">
@@ -131,6 +132,60 @@
           </p>
           <a class="more" href="https://github.com/webnoobspanel/panel">Source and README</a>
         </article>
+      </div>
+    </section>
+
+    <section class="wrap faq" id="faq">
+      <h2>Questions</h2>
+      <div class="grid">
+        <div>
+          <h3>What is WebNoobs?</h3>
+          <p>Two free, self-hosted programs for hosting providers: <a href="#billing">WNHMS</a>, the WebNoobs Hosting Management System, for billing and provisioning, and a separate <a href="#panel">control panel</a> for domains, mail, databases and files.</p>
+        </div>
+        <div>
+          <h3>Is WebNoobs ready for production?</h3>
+          <p>No. It is under active development, has no tagged release and has had no independent security review. Features, APIs and data formats may change. Use it in development, testing and evaluation environments only.</p>
+        </div>
+        <div>
+          <h3>Is it free?</h3>
+          <p>Yes. There is no license fee, no per-client pricing and no paid edition. You pay for the server you run it on.</p>
+        </div>
+        <div>
+          <h3>Is it open source?</h3>
+          <p>The source of both programs is public on <a href="https://github.com/webnoobspanel">GitHub</a>. The panel declares the MIT license in its package manifest; license files for both repositories are still to be added.</p>
+        </div>
+        <div>
+          <h3>Is it self-hosted?</h3>
+          <p>Only self-hosted. There is no hosted or cloud version. WNHMS is one Rust binary with one SQLite file; the panel is one Rust binary plus a small agent on Debian 12 or later.</p>
+        </div>
+        <div>
+          <h3>Is it a WHMCS alternative?</h3>
+          <p>It does the same job: clients, orders, invoices, recurring billing, payments, tickets and provisioning. It does much less than WHMCS today. See <a href="/whmcs-alternative/">the comparison</a>.</p>
+        </div>
+        <div>
+          <h3>Can it handle recurring invoices?</h3>
+          <p>Yes. WNHMS writes the renewal invoice 14 days before a service is due, sends reminders 1 and 5 days after the due date, suspends the service after 7 days and lifts the suspension on payment.</p>
+        </div>
+        <div>
+          <h3>Can it provision hosting automatically?</h3>
+          <p>Yes, for web space on your own Linux servers: its agent creates the system user, nginx site, PHP pool, database, certificate and mailboxes when an invoice is paid. Other services need a module, which can be written in any language.</p>
+        </div>
+        <div>
+          <h3>Does it support German invoicing and XRechnung?</h3>
+          <p>Yes. Invoices carry VAT, reverse charge or the small-business rule (§ 19 UStG), and every invoice is also an XRechnung file (EN 16931, UBL) that passes the official KoSIT validator. ZUGFeRD and VAT by customer country (EU OSS) are not there.</p>
+        </div>
+        <div>
+          <h3>What is missing?</h3>
+          <p>In WNHMS: domain registration, multiple currencies, ready-made modules for cPanel, Plesk or VPS platforms, a WHMCS database importer, webmail and spam filtering. In the panel: DNS hosting. Each README keeps the full list.</p>
+        </div>
+        <div>
+          <h3>How do I install it?</h3>
+          <p>For evaluation: clone the repository and run <code>cargo run</code>, or build the Docker image for WNHMS. The steps are in the <a href="https://github.com/webnoobspanel/wnhms#readme">WNHMS README</a> and the <a href="https://github.com/webnoobspanel/panel#readme">panel README</a>.</p>
+        </div>
+        <div>
+          <h3>How can I contribute?</h3>
+          <p>Run it in a test environment and open an issue for what breaks or is missing, or send a pull request: <a href="https://github.com/webnoobspanel/wnhms/issues">WNHMS issues</a>, <a href="https://github.com/webnoobspanel/panel/issues">panel issues</a>.</p>
+        </div>
       </div>
     </section>
 
