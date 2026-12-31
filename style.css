@@ -156,3 +156,9 @@ footer { background: var(--bg); color: #7d7e88; font-size: 14px; }
 .faq p { margin: 0; font-size: 16px; line-height: 1.55; color: #a0a1a8; }
 .faq a { color: #f2f2ee; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 860px) { .faq { padding: 72px 0; } .faq .grid { grid-template-columns: 1fr; } }
+
+/* feature status */
+.page td.ok, .page td.cav, .page td.no { white-space: nowrap; font-family: var(--mono); font-size: 13px; }
+.page td.ok { color: var(--lime); }
+.page td.cav { color: #f0c36b; white-space: normal; }
+.page td.no { color: #ff8a8d; }
