@@ -2,7 +2,7 @@
 
 Open-source software for people who run hosting. Self-hosted, no license fee.
 
-- [wnhms](https://github.com/webnoobspanel/wnhms): billing, invoicing, support and provisioning
+- [WNHMS](https://github.com/webnoobspanel/wnhms), the WebNoobs Hosting Management System: billing, invoicing, support and provisioning
 - [panel](https://github.com/webnoobspanel/panel): control panel for domains, mail, databases and files
 
 **Status:** Both run and are in active development. Each README lists what is still missing.
