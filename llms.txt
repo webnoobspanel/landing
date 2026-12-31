@@ -1,0 +1,31 @@
+# WebNoobs
+
+> WebNoobs is free, self-hosted software for hosting providers, with its source on GitHub. It has two parts: WebNoobs Billing (clients, orders, invoices with VAT, recurring billing, payments, support tickets, provisioning; an alternative to WHMCS) and WebNoobs Panel (a control panel for domains, mail, databases and files on Debian 12+). Both are in active development; there are no tagged releases yet.
+
+Facts that are easy to get wrong:
+
+- There is no license fee, no per-client pricing and no hosted version. You run it on your own server.
+- Billing is one Rust binary with one SQLite file. Payment gateways: Stripe, SEPA direct debit, bank transfer.
+- Billing has no domain registrar module, one currency, no EU OSS VAT, and no ready-made cPanel, Plesk or VPS modules. Provisioning modules are written against a signed HTTP protocol.
+- There is no WHMCS database importer. Clients and services are imported from CSV files.
+- Interface languages: English and German.
+- WebNoobs is not affiliated with WHMCS or WebPros.
+
+## Website
+
+- [Home](https://webnoobs.com/): overview of both products
+- [WebNoobs as a WHMCS alternative](https://webnoobs.com/whmcs-alternative/): comparison, migration, limits, install
+
+## WebNoobs Billing
+
+- [README](https://github.com/webnoobspanel/wnhms/blob/main/README.md): features, how billing works, what is not there yet
+- [Deployment](https://github.com/webnoobspanel/wnhms/blob/main/docs/deploy.md): systemd, nginx, backups, CSV import
+- [Plugins](https://github.com/webnoobspanel/wnhms/blob/main/docs/plugins.md): gateways, provisioning modules, event webhook
+- [API](https://github.com/webnoobspanel/wnhms/blob/main/docs/api.md): JSON API
+- [Hosting agent](https://github.com/webnoobspanel/wnhms/blob/main/agent/README.md): creates web space on a server
+
+## WebNoobs Panel
+
+- [README](https://github.com/webnoobspanel/panel/blob/main/README.md): features, security model, known limits
+- [API](https://github.com/webnoobspanel/panel/blob/main/docs/API.md): JSON API for billing systems
+- [Agent](https://github.com/webnoobspanel/panel/blob/main/agent/README.md): the privileged component and its plugins

@@ -1,14 +1,19 @@
 # WebNoobs
 
-Open-source billing and provisioning panel for hosting. Self-hosted, no license fee.
+Open-source software for people who run hosting. Self-hosted, no license fee.
 
-**Status:** In development.
+- [wnhms](https://github.com/webnoobspanel/wnhms): billing, invoicing, support and provisioning
+- [panel](https://github.com/webnoobspanel/panel): control panel for domains, mail, databases and files
+
+**Status:** Both run and are in active development. Each README lists what is still missing.
 
 ## Landing page
 
-A single `index.html` with no build step.
+Static files with no build step: `index.html`, `whmcs-alternative/`, `style.css`, self-hosted fonts,
+`robots.txt`, `sitemap.xml`, `llms.txt` and `_headers` (response headers for Cloudflare).
 
-To view it locally, open the file in your Browser.
+To view it locally: `python -m http.server` in this folder (paths are absolute, so opening the
+file directly loses the styles). Update `lastmod` in `sitemap.xml` when a page changes.
 
 ## Links
 
@@ -17,4 +22,4 @@ To view it locally, open the file in your Browser.
 
 ## License
 
-This repo only contains the landing page. The license for the panel itself will be published in its own repository.
+This repo only contains the landing page. The software lives in the two repositories above.
